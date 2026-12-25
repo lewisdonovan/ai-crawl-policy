@@ -1,0 +1,8 @@
+Allow: /
+User-agent:
+User-agent: *
+Content-Signal: search=maybe, bogus=yes, search=no, search=yes
+Crawl-delay: -1
+License: not-a-url
+Disallow: /admin
+Bogus-Directive: x

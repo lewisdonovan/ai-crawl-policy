@@ -1,0 +1,33 @@
+name: 'ai-crawl-policy check'
+description: 'Fail the build when robots.txt drifts from an ai-crawl-policy config file, or when llms.txt is invalid.'
+inputs:
+  config:
+    description: 'Path to ai-crawl-policy config JSON (preset and/or custom rules).'
+    required: true
+  robots:
+    description: 'Path to robots.txt to compare against the config.'
+    default: 'robots.txt'
+  llms:
+    description: 'Optional path to llms.txt to lint.'
+    default: ''
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Install and build ai-crawl-policy
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: |
+        corepack enable && pnpm install --frozen-lockfile --ignore-scripts
+        pnpm build
+    - name: Check policy drift
+      shell: bash
+      run: |
+        args="check --config ${{ inputs.config }} --robots ${{ inputs.robots }}"
+        if [ -n "${{ inputs.llms }}" ]; then args="$args --llms ${{ inputs.llms }}"; fi
+        node "${{ github.action_path }}/dist/cli.js" $args
+branding:
+  icon: shield
+  color: blue

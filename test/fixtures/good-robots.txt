@@ -1,0 +1,10 @@
+# Example
+User-agent: *
+Content-Signal: search=yes, ai-input=no, ai-train=no
+Allow: /
+Disallow: /private/
+
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
