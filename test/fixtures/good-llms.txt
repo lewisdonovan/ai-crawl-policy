@@ -1,0 +1,12 @@
+# Example Site
+
+> A short summary of Example Site.
+
+## Docs
+
+- [Guide](https://example.com/guide): Main guide.
+- [API](https://example.com/api): API reference.
+
+## Optional
+
+- [Changelog](https://example.com/changelog): Release notes.

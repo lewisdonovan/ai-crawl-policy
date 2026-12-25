@@ -1,0 +1,5 @@
+## Section Without Title
+
+- [Broken](https://example.com
+- [OK](https://example.com/ok)
+### Too deep
